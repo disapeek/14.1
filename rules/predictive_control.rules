@@ -1,0 +1,13 @@
+rule "Predictive Adjustment"
+when
+    Item Predicted_Value changed
+then
+    val prediction = Predicted_Value.state as Number
+    val threshold = Adaptive_Threshold.state as Number
+
+    if(prediction > threshold){
+        Control_Action.postUpdate(1)
+    } else {
+        Control_Action.postUpdate(0)
+    }
+end

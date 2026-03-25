@@ -1,0 +1,10 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+}
+
+Items {
+    Raw_Temperature : strategy = everyMinute
+    Predicted_Value : strategy = everyMinute
+    Model_Error : strategy = everyMinute
+    Model_Accuracy : strategy = everyMinute
+}

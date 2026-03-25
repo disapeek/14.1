@@ -1,0 +1,18 @@
+rule "Self Tuning Parameters"
+when
+    Item Prediction_Error changed
+then
+    val error = Prediction_Error.state as Number
+    var lr = Learning_Rate.state as Number
+
+    if(error > 5){
+        lr = lr + 0.01
+    } else {
+        lr = lr - 0.005
+    }
+
+    Learning_Rate.postUpdate(lr)
+
+    // Adaptive threshold update
+    Adaptive_Threshold.postUpdate(Adaptive_Threshold.state as Number + (error * 0.1))
+end

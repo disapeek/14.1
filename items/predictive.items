@@ -1,0 +1,23 @@
+// Raw Sensor Data
+Number Raw_Temperature "Raw Temperature"
+Number Raw_Pressure "Raw Pressure"
+
+// Preprocessed Data
+Number Clean_Temperature
+Number Normalized_Temperature
+Number Feature_Value
+
+// Prediction
+Number Predicted_Value
+Number Prediction_Error
+
+// Control Output
+Number Control_Action
+
+// Self-Tuning
+Number Adaptive_Threshold
+Number Learning_Rate
+
+// Performance Metrics
+Number Model_Accuracy
+Number Model_Error

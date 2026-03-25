@@ -1,0 +1,21 @@
+rule "Data Cleaning and Normalization"
+when
+    Item Raw_Temperature changed
+then
+    val temp = Raw_Temperature.state as Number
+
+    // Outlier removal
+    if(temp < -50 || temp > 150){
+        logWarn("Preprocessing","Outlier detected")
+        return;
+    }
+
+    Clean_Temperature.postUpdate(temp)
+
+    // Normalization (0..1 range example)
+    val normalized = (temp - 0) / 100
+    Normalized_Temperature.postUpdate(normalized)
+
+    // Feature extraction
+    Feature_Value.postUpdate(normalized * 2)
+end

@@ -1,0 +1,24 @@
+rule "Local ML Inference"
+when
+    Item Feature_Value changed
+then
+    val a = 1.5
+    val b = 0.3
+
+    val prediction = a * (Feature_Value.state as Number) + b
+    Predicted_Value.postUpdate(prediction)
+end
+
+rule "Model Performance Tracking"
+when
+    Item Predicted_Value changed
+then
+    val actual = Clean_Temperature.state as Number
+    val predicted = Predicted_Value.state as Number
+
+    val error = Math::abs(actual - predicted)
+    Prediction_Error.postUpdate(error)
+
+    Model_Error.postUpdate(error)
+    Model_Accuracy.postUpdate(100 - error)
+end

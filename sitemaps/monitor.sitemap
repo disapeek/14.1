@@ -1,0 +1,23 @@
+sitemap predictive label="Predictive Control Dashboard"
+{
+    Frame label="Sensors" {
+        Text item=Raw_Temperature
+        Text item=Clean_Temperature
+    }
+
+    Frame label="Prediction" {
+        Text item=Predicted_Value
+        Text item=Prediction_Error
+    }
+
+    Frame label="Control" {
+        Text item=Control_Action
+        Text item=Adaptive_Threshold
+        Text item=Learning_Rate
+    }
+
+    Frame label="Performance" {
+        Text item=Model_Accuracy
+        Text item=Model_Error
+    }
+}
